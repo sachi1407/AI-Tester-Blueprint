@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Case Generator | Local Powered</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Marked for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>⚡ Test Case Generator</h1>
+            <p>Powered by Local LLM (Ollama)</p>
+        </header>
+
+        <main>
+            <div class="input-section glass-panel">
+                <label for="featureInput">Describe your feature or user story:</label>
+                <textarea id="featureInput"
+                    placeholder="e.g. As a user, I want to reset my password using an email link..."></textarea>
+
+                <div class="controls">
+                    <button id="generateBtn" onclick="generateTestCases()">
+                        <span id="btnText">Generate Test Cases</span>
+                        <div id="loader" class="loader hidden"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="resultSection" class="result-section glass-panel hidden">
+                <h2>Generated Test Cases</h2>
+                <div id="outputContent" class="markdown-body"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}?v=2"></script>
+</body>
+
+</html>
